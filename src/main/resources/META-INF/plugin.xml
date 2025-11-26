@@ -22,5 +22,12 @@
             language="Cobol"
             implementationClass="com.example.cobolintelijplugin.CobolParserDefinition"
         />
+        <lang.syntaxHighlighterFactory
+            language="Cobol"
+            implementationClass="com.example.cobolintelijplugin.CobolSyntaxHighlighterFactory"
+        />
+        <colorSettingsPage
+            implementation="com.example.cobolintelijplugin.CobolColorSettingsPage"
+        />
     </extensions>
 </idea-plugin>
