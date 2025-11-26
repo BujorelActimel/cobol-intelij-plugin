@@ -60,13 +60,13 @@ public class CobolParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // LINE_NUMBER IDENTIFIER PIC PICTURE_STRING (VALUE NUMBER)?
+  // NUMBER IDENTIFIER PIC PICTURE_STRING (VALUE NUMBER)?
   public static boolean dataDeclaration(PsiBuilder b, int l) {
     if (!recursion_guard_(b, l, "dataDeclaration")) return false;
-    if (!nextTokenIs(b, LINE_NUMBER)) return false;
+    if (!nextTokenIs(b, NUMBER)) return false;
     boolean r;
     Marker m = enter_section_(b);
-    r = consumeTokens(b, 0, LINE_NUMBER, IDENTIFIER, PIC, PICTURE_STRING);
+    r = consumeTokens(b, 0, NUMBER, IDENTIFIER, PIC, PICTURE_STRING);
     r = r && dataDeclaration_4(b, l + 1);
     exit_section_(b, m, DATA_DECLARATION, r);
     return r;

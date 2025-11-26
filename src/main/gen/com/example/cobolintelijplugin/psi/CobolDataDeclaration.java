@@ -11,12 +11,6 @@ public interface CobolDataDeclaration extends PsiElement {
   PsiElement getIdentifier();
 
   @NotNull
-  PsiElement getLineNumber();
-
-  @Nullable
-  PsiElement getNumber();
-
-  @NotNull
   PsiElement getPictureString();
 
 }

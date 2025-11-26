@@ -18,5 +18,9 @@
             fieldName="INSTANCE"
             extensions="cbl;cob;cobol"
         />
+        <lang.parserDefinition
+            language="Cobol"
+            implementationClass="com.example.cobolintelijplugin.CobolParserDefinition"
+        />
     </extensions>
 </idea-plugin>

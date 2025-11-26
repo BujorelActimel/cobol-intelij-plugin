@@ -35,18 +35,6 @@ public class CobolDataDeclarationImpl extends ASTWrapperPsiElement implements Co
 
   @Override
   @NotNull
-  public PsiElement getLineNumber() {
-    return findNotNullChildByType(LINE_NUMBER);
-  }
-
-  @Override
-  @Nullable
-  public PsiElement getNumber() {
-    return findChildByType(NUMBER);
-  }
-
-  @Override
-  @NotNull
   public PsiElement getPictureString() {
     return findNotNullChildByType(PICTURE_STRING);
   }
