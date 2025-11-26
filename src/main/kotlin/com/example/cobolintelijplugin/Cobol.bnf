@@ -1,0 +1,85 @@
+{
+    parserClass="com.example.cobolintelijplugin.parser.CobolParser"
+
+    extends="com.intellij.extapi.psi.ASTWrapperPsiElement"
+
+    psiClassPrefix="Cobol"
+    psiImplClassSuffix="Impl"
+    psiPackage="com.example.cobolintelijplugin.psi"
+    psiImplPackage="com.example.cobolintelijplugin.psi.impl"
+
+    elementTypeHolderClass="com.example.cobolintelijplugin.psi.CobolTypes"
+    elementTypeClass="com.example.cobolintelijplugin.psi.CobolElementType"
+    tokenTypeClass="com.example.cobolintelijplugin.psi.CobolTokenType"
+
+    tokens=[
+        LINE_NUMBER='regexp:\d+'
+        IDENTIFIER='regexp:[A-Z][A-Z0-9\-]*'
+        NUMBER='regexp:\d+'
+        STRING="regexp:'[^']*'"
+        PICTURE_STRING='regexp:[9A-Z]+(\(\d+\))?'
+
+        DOT='.'
+        EQUALS='='
+
+        IDENTIFICATION='IDENTIFICATION'
+        DIVISION='DIVISION'
+        PROGRAM_ID='PROGRAM-ID'
+        DATA='DATA'
+        WORKING_STORAGE='WORKING-STORAGE'
+        SECTION='SECTION'
+        PROCEDURE='PROCEDURE'
+        PERFORM='PERFORM'
+        VARYING='VARYING'
+        FROM='FROM'
+        BY='BY'
+        UNTIL='UNTIL'
+        STOP='STOP'
+        RUN='RUN'
+        DISPLAY='DISPLAY'
+        PIC='PIC'
+        VALUE='VALUE'
+
+        WHITESPACE='regexp:\s+'
+        CRLF='regexp:\r?\n'
+    ]
+}
+
+cobolFile ::= line*
+
+line ::= LINE_NUMBER statement DOT?
+
+statement ::= identificationDivision
+            | programIdStatement
+            | dataDivision
+            | workingStorageSection
+            | dataDeclaration
+            | procedureDivision
+            | performStatement
+            | stopStatement
+            | displayStatement
+            | paragraphLabel
+
+identificationDivision ::= IDENTIFICATION DIVISION
+
+programIdStatement ::= PROGRAM_ID DOT IDENTIFIER
+
+dataDivision ::= DATA DIVISION
+
+workingStorageSection ::= WORKING_STORAGE SECTION
+
+dataDeclaration ::= LINE_NUMBER IDENTIFIER PIC PICTURE_STRING (VALUE NUMBER)?
+
+procedureDivision ::= PROCEDURE DIVISION
+
+paragraphLabel ::= IDENTIFIER
+
+performStatement ::= PERFORM IDENTIFIER (VARYING IDENTIFIER FROM NUMBER BY NUMBER UNTIL condition)?
+
+condition ::= IDENTIFIER EQUALS NUMBER
+
+stopStatement ::= STOP RUN
+
+displayStatement ::= DISPLAY displayItem+
+
+displayItem ::= STRING | IDENTIFIER
