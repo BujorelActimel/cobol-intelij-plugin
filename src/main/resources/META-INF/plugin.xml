@@ -16,6 +16,7 @@
             name="Cobol File"
             implementationClass="com.example.cobolintelijplugin.CobolFileType"
             fieldName="INSTANCE"
+            language="Cobol"
             extensions="cbl;cob;cobol"
         />
         <lang.parserDefinition
